@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stand Convolution | Signal Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <a class="back-link" href="index.html">← ALL STAND LABS</a>
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>♪</span> STAND LAB / SIGNAL 219</div>
+        <h1>CONVOLUTION<br><em>HAS AWAKENED</em></h1>
+        <p>Reflect one signal. Slide it through the other. Witness the area become a <strong>Stand ability</strong>—one value at a time.</p>
+      </div>
+      <div class="hero-art" aria-label="JoJo reference image">
+        <img src="assets/jojo-stand.png" alt="A dramatic niche JoJo reference">
+        <span class="sticker">MENACING<br>ゴ ゴ ゴ</span>
+      </div>
+    </header>
+
+    <section class="card setup-card">
+      <div class="section-label"><span>01</span> CHOOSE YOUR STANDS</div>
+      <div class="grid2">
+        <div class="fn-col">
+          <h3><i class="dot red"></i> f(x) — fixed</h3>
+          <select id="fSelect" class="fn"></select>
+          <div class="formula" id="fFormula"></div>
+          <div class="params" id="fParams"></div>
+        </div>
+        <div class="fn-col">
+          <h3><i class="dot blue"></i> g(x) — flips & slides rightward</h3>
+          <select id="gSelect" class="fn"></select>
+          <div class="formula" id="gFormula"></div>
+          <div class="params" id="gParams"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card preview-card">
+      <div class="section-label"><span>02</span> THE TWO SIGNALS</div>
+      <div class="grid2">
+        <div class="wave-wrap"><canvas id="cvF"></canvas></div>
+        <div class="wave-wrap"><canvas id="cvG"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card main-card">
+      <div class="main-heading">
+        <div class="section-label"><span>03</span> REFLECT · SHIFT · MULTIPLY · INTEGRATE</div>
+        <div class="status">● LIVE EFFECT</div>
+      </div>
+      <div class="wave-wrap main-wave"><canvas id="cvMain"></canvas></div>
+      <div class="legend">
+        <span><i style="background:#ff5b5b"></i> f(x)</span>
+        <span><i style="background:#6275ff"></i> g(t−x)</span>
+        <span><i style="background:#b05cff"></i> f(x)·g(t−x)</span>
+        <span><i style="background:#f4edff"></i> (f∗g)(t)</span>
+        <span><i class="dash"></i> current t</span>
+      </div>
+      <div class="controls">
+        <button id="animateBtn" class="btn primary">▶ AWAKEN</button>
+        <button id="stopBtn" class="btn stop" disabled>Ⅱ HALT</button>
+        <button id="resetBtn" class="btn reset">↺ RESET</button>
+      </div>
+      <div class="sliders">
+        <div class="control-row">
+          <label for="speedSlider">SPEED</label>
+          <input id="speedSlider" type="range" min="0.25" max="2" step="0.05" value="0.55">
+          <b id="speedVal" class="readout">0.55×</b>
+        </div>
+        <div class="control-row">
+          <label for="tSlider">TIME</label>
+          <input id="tSlider" type="range">
+          <b id="tVal" class="readout">t = 0.00</b>
+        </div>
+      </div>
+      <p class="hint">At each <b>t</b>, the blue stand is reflected and shifted to <b>g(t−x)</b>. The purple area is the product, and its total area creates one point in the white output.</p>
+    </section>
+
+    <section class="meme-row">
+      <div class="meme-card">
+        <img src="assets/niche-reference.png" alt="Extremely niche reaction meme">
+        <span>NICHE ACQUIRED</span>
+      </div>
+      <blockquote>
+        “Not a single number<br>on the screen btw.”
+        <small>— midnight study session</small>
+      </blockquote>
+      <div class="meme-card study">
+        <img src="assets/study-meme.png" alt="Study lecture screen meme">
+      </div>
+    </section>
+
+    <footer>
+      STAND CONVOLUTION LAB · CSE 219 · runs entirely in your browser
+    </footer>
+  </main>
+</body>
+</html>

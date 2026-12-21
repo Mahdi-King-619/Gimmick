@@ -2,103 +2,137 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stand Convolution Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8a2be2">
+  <title>Stand Signal Lab | CSE 219</title>
+  <meta name="description" content="Play with interactive signal processing and Fourier series demos in the JoJo-inspired Stand Signal Lab.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <main class="shell">
-    <header class="hero">
+    <header class="hero gallery-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span>♪</span> STAND LAB / SIGNAL 219</div>
-        <h1>CONVOLUTION<br><em>HAS AWAKENED</em></h1>
-        <p>Reflect one signal. Slide it through the other. Witness the area become a <strong>Stand ability</strong>—one value at a time.</p>
+        <div class="eyebrow"><span>♪</span> CSE 219 / STAND SIGNAL LAB</div>
+        <h1>SIGNALS<br><em>UNLEASHED</em></h1>
+        <p>Fourier series. Convolution. Frequency-domain wizardry. Choose a lab, bend the math, and see what your signal can do.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#labs">EXPLORE THE LABS ↓</a>
+          <span class="hero-note">13 INTERACTIVE EXPERIMENTS</span>
+        </div>
       </div>
-      <div class="hero-art" aria-label="JoJo reference image">
-        <img src="assets/jojo-stand.png" alt="A dramatic niche JoJo reference">
-        <span class="sticker">MENACING<br>ゴ ゴ ゴ</span>
+      <div class="hero-art">
+        <img src="assets/jojo-stand.png" alt="Dramatic illustrated Stand reference">
+        <span class="sticker">YOUR<br>STAND<br>IS READY</span>
       </div>
     </header>
 
-    <section class="card setup-card">
-      <div class="section-label"><span>01</span> CHOOSE YOUR STANDS</div>
-      <div class="grid2">
-        <div class="fn-col">
-          <h3><i class="dot red"></i> f(x) — fixed</h3>
-          <select id="fSelect" class="fn"></select>
-          <div class="formula" id="fFormula"></div>
-          <div class="params" id="fParams"></div>
-        </div>
-        <div class="fn-col">
-          <h3><i class="dot blue"></i> g(x) — flips & slides rightward</h3>
-          <select id="gSelect" class="fn"></select>
-          <div class="formula" id="gFormula"></div>
-          <div class="params" id="gParams"></div>
-        </div>
+    <section class="gallery-toolbar" id="labs" aria-label="Filter demos">
+      <div>
+        <div class="section-label"><span>∞</span> PICK YOUR NEXT EXPERIMENT</div>
+        <p>From a single overlap integral to full image-frequency surgery.</p>
       </div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="labSearch" type="search" placeholder="Search labs…" aria-label="Search labs">
+      </label>
     </section>
 
-    <section class="card preview-card">
-      <div class="section-label"><span>02</span> THE TWO SIGNALS</div>
-      <div class="grid2">
-        <div class="wave-wrap"><canvas id="cvF"></canvas></div>
-        <div class="wave-wrap"><canvas id="cvG"></canvas></div>
-      </div>
-    </section>
+    <nav class="filter-row" aria-label="Filter by topic">
+      <button class="filter-chip active" data-filter="all">ALL LABS <span>13</span></button>
+      <button class="filter-chip" data-filter="convolution">CONVOLUTION <span>2</span></button>
+      <button class="filter-chip" data-filter="series">FOURIER SERIES <span>5</span></button>
+      <button class="filter-chip" data-filter="transform">FOURIER TRANSFORM <span>6</span></button>
+    </nav>
 
-    <section class="card main-card">
-      <div class="main-heading">
-        <div class="section-label"><span>03</span> REFLECT · SHIFT · MULTIPLY · INTEGRATE</div>
-        <div class="status">● LIVE EFFECT</div>
-      </div>
-      <div class="wave-wrap main-wave"><canvas id="cvMain"></canvas></div>
-      <div class="legend">
-        <span><i style="background:#ff5b5b"></i> f(x)</span>
-        <span><i style="background:#6275ff"></i> g(t−x)</span>
-        <span><i style="background:#b05cff"></i> f(x)·g(t−x)</span>
-        <span><i style="background:#f4edff"></i> (f∗g)(t)</span>
-        <span><i class="dash"></i> current t</span>
-      </div>
-      <div class="controls">
-        <button id="animateBtn" class="btn primary">▶ AWAKEN</button>
-        <button id="stopBtn" class="btn stop" disabled>Ⅱ HALT</button>
-        <button id="resetBtn" class="btn reset">↺ RESET</button>
-      </div>
-      <div class="sliders">
-        <div class="control-row">
-          <label for="speedSlider">SPEED</label>
-          <input id="speedSlider" type="range" min="0.25" max="2" step="0.05" value="0.55">
-          <b id="speedVal" class="readout">0.55×</b>
-        </div>
-        <div class="control-row">
-          <label for="tSlider">TIME</label>
-          <input id="tSlider" type="range">
-          <b id="tVal" class="readout">t = 0.00</b>
-        </div>
-      </div>
-      <p class="hint">At each <b>t</b>, the blue stand is reflected and shifted to <b>g(t−x)</b>. The purple area is the product, and its total area creates one point in the white output.</p>
-    </section>
+    <div class="lab-grid" id="labGrid">
+      <a class="lab-card featured" data-category="convolution" data-search="convolution overlap signals integral reflect shift" href="computing-convolution.html">
+        <span class="lab-icon">📐</span><span class="lab-tag">CONVOLUTION · 01</span>
+        <h2>Convolution Showdown</h2>
+        <p>Flip and slide two signals. Watch their overlap area build the output one value at a time.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="convolution" data-search="audio listen echo impulse response system convolution" href="labs.html#listen-convolution">
+        <span class="lab-icon">🎧</span><span class="lab-tag">CONVOLUTION · 02</span>
+        <h2>Listen to Convolutions</h2>
+        <p>Choose an input sound and an impulse response, then hear how the system transforms it.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="series" data-search="fourier series vibrating string wave modes draw fixed ends" href="labs.html#vibrating-string">
+        <span class="lab-icon">〰️</span><span class="lab-tag">FOURIER SERIES · 01</span>
+        <h2>Vibrating String</h2>
+        <p>Draw an initial string shape and watch its Fourier normal modes move independently.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="series" data-search="heat diffusion temperature thermal modes draw boundary condition" href="labs.html#heat-diffusion">
+        <span class="lab-icon">🌡️</span><span class="lab-tag">FOURIER SERIES · 02</span>
+        <h2>Heat Diffusion</h2>
+        <p>See high-frequency temperature modes decay quickly as heat spreads along a rod.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="series" data-search="fourier series builder coefficients complex exponentials audio" href="labs.html#series-builder">
+        <span class="lab-icon">∑</span><span class="lab-tag">FOURIER SERIES · 03</span>
+        <h2>Fourier Series Builder</h2>
+        <p>Adjust rotating complex coefficients and hear and see the waveform they assemble.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="series" data-search="one dimensional 1d epicycles square triangle sawtooth waveform" href="labs.html#epicycles-1d">
+        <span class="lab-icon">🌀</span><span class="lab-tag">FOURIER SERIES · 04</span>
+        <h2>1D Epicycle Wave</h2>
+        <p>Follow rotating coefficient vectors tip-to-tail as they trace periodic waveforms.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="series" data-search="two dimensional 2d epicycles draw closed curve fourier" href="labs.html#epicycles-2d">
+        <span class="lab-icon">✒️</span><span class="lab-tag">FOURIER SERIES · 05</span>
+        <h2>2D Drawing Epicycles</h2>
+        <p>Draw a closed curve and let its Fourier vectors reconstruct the path in motion.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="fourier series transform continuous spectrum period pulse" href="labs.html#series-to-transform">
+        <span class="lab-icon">∿</span><span class="lab-tag">FOURIER TRANSFORM · 01</span>
+        <h2>Series → Transform</h2>
+        <p>Move periodic pulse copies apart and watch discrete samples converge to a spectrum.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="frequency scissors audio sound filter band boost isolate cut" href="labs.html#frequency-scissors">
+        <span class="lab-icon">✂️</span><span class="lab-tag">FOURIER TRANSFORM · 02</span>
+        <h2>Frequency Scissors</h2>
+        <p>Upload or generate audio, edit a frequency band, and compare the sound before and after.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="noise cancellation audio burst filter frequency range" href="labs.html#noise-cancellation">
+        <span class="lab-icon">🩺</span><span class="lab-tag">FOURIER TRANSFORM · 03</span>
+        <h2>Noise Cancellation</h2>
+        <p>Inject a timed tone into audio, find its spectral peak, and cut it back out.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="image denoising frequency wash fft notch low pass upload" href="labs.html#image-denoising">
+        <span class="lab-icon">🫧</span><span class="lab-tag">FOURIER TRANSFORM · 04</span>
+        <h2>Frequency Wash</h2>
+        <p>Add periodic noise to an image, remove frequency peaks, and compare reconstruction error.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="image edge detection high pass frequency finder upload" href="labs.html#edge-finder">
+        <span class="lab-icon">⚡</span><span class="lab-tag">FOURIER TRANSFORM · 05</span>
+        <h2>Frequency Edge Finder</h2>
+        <p>Suppress the smooth center of an image spectrum to reveal its rapid spatial changes.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+      <a class="lab-card" data-category="transform" data-search="image compression Fourier coefficients quality metrics" href="labs.html#image-compression">
+        <span class="lab-icon">🖼️</span><span class="lab-tag">FOURIER TRANSFORM · 06</span>
+        <h2>Compress an Image</h2>
+        <p>Keep only selected spatial frequencies, reconstruct the image, and inspect size and quality.</p>
+        <span class="lab-link">ENTER THE ARENA <b>↗</b></span>
+      </a>
+    </div>
+    <p class="empty-state" id="emptyState" hidden>No matching labs. Try another signal.</p>
 
-    <section class="meme-row">
-      <div class="meme-card">
-        <img src="assets/niche-reference.png" alt="Extremely niche reaction meme">
-        <span>NICHE ACQUIRED</span>
-      </div>
-      <blockquote>
-        “Not a single number<br>on the screen btw.”
-        <small>— midnight study session</small>
-      </blockquote>
-      <div class="meme-card study">
-        <img src="assets/study-meme.png" alt="Study lecture screen meme">
-      </div>
-    </section>
-
-    <footer>
-      STAND CONVOLUTION LAB · CSE 219 · runs entirely in your browser
+    <footer class="gallery-footer">
+      STAND SIGNAL LAB · CSE 219 · HANDS-ON MATH, NO STAND ARROW REQUIRED
+      <div class="footer-image"><img src="assets/niche-reference.png" alt="A reaction meme for recognizing a niche reference"><span>NICHE REFERENCE DETECTED</span></div>
     </footer>
   </main>
 </body>
